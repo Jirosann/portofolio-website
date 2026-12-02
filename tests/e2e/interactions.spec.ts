@@ -653,7 +653,7 @@ test.describe('Tools I use', () => {
   const run = async (page: Page, act: 'click' | 'tap') => {
     // Target klik/ketuk = li (area statis); kartu di dalamnya pointer-events: none.
     const cards = page.locator('.tl-fan > li');
-    await expect(cards).toHaveCount(11);
+    await expect(cards).toHaveCount(10);
     await cards.nth(2).scrollIntoViewIfNeeded();
     await cards.nth(2)[act]();
     await expect(cards.nth(2)).toHaveAttribute('data-raised');
@@ -689,15 +689,14 @@ test.describe('Tools I use', () => {
     });
   });
 
-  test('Claude Code setelah OpenClaw, tidak diulang di Also worked with', async ({ page, setup }) => {
+  test('OpenClaw kartu terakhir', async ({ page, setup }) => {
     await setup({ width: 1440 });
     await gotoHome(page);
     const names = await page.locator('.tl-name').evaluateAll((els) => els.map((el) => el.firstChild?.textContent));
-    expect(names.slice(-2)).toEqual(['OpenClaw', 'Claude Code']);
-    await expect(page.locator('.sc-also', { hasText: /claude/i })).toHaveCount(0);
+    expect(names.slice(-2)).toEqual(['Hermes Agent', 'OpenClaw']);
   });
 
-  // Kipas muat tanpa scroll horizontal dan strip setiap kartu yang tertimpa tetap >= 44 px (HP 4-4-3, desktop satu baris).
+  // Kipas muat tanpa scroll horizontal dan strip setiap kartu yang tertimpa tetap >= 44 px (HP 4-4-2, desktop satu baris).
   // Kursor tepat di dalam tepi kartu diam (3,5 px), lalu diam 1 detik: kartu terangkat sekali dan tetap terangkat
   // (dulu kartu naik meninggalkan kursor, turun lagi, berulang). Titik di tengah strip yang terlihat, sepanjang sumbu
   // kartu yang miring; dari samping = tepi kiri setiap kartu dan tepi kanan kartu terakhir.
@@ -723,7 +722,7 @@ test.describe('Tools I use', () => {
               return { left: box.left, top: box.top, w: box.width, h: box.height, strip: next ? next.left - box.left : box.width, r, dy };
             }),
           );
-          expect(cards).toHaveLength(11);
+          expect(cards).toHaveLength(10);
 
           type Card = (typeof cards)[number];
           // (u, v) di bidang kartu: u dari tengah ke kanan, v dari tepi bawah ke atas; poros rotasi di tengah bawah.
@@ -825,7 +824,7 @@ test.describe('Tools I use', () => {
       });
       expect(fan.overflow).toBe(0);
       expect(fan.minStrip).toBeGreaterThanOrEqual(44);
-      expect(fan.rows).toEqual(width < 768 ? [4, 4, 3] : [11]);
+      expect(fan.rows).toEqual(width < 768 ? [4, 4, 2] : [10]);
     });
   }
 });

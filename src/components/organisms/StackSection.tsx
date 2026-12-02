@@ -39,7 +39,7 @@ export async function StackSection({ projects }: StackSectionProps) {
 
   const { columns, also } = getStack(projects);
   const tools = getTools();
-  // Kartu per baris di container sempit (HP): maksimal 4, jadi 11 tools = 4-4-3. Enam per baris tidak muat di 320
+  // Kartu per baris di container sempit (HP): maksimal 4, jadi 10 tools = 4-4-2. Enam per baris tidak muat di 320
   // dengan strip terlihat >= 44 px.
   const toolCols = Math.min(4, tools.length);
   // Yang sudah tampil di Tools I use tidak diulang di "Also worked with" (data skill tetap).
