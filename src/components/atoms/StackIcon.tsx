@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils/cn';
-import { DARK, GLYPH, HALO, LIGHT, MONO, SCALE } from '@/icons/meta';
+import { DARK, GLYPH, HALO, LIGHT, MONO, RASTER, SCALE } from '@/icons/meta';
 
 interface StackIconProps {
   name: string;
@@ -51,5 +51,5 @@ export function StackIcon({ name, icon, className }: StackIconProps) {
   );
   // Satu berkas per tema; <img> lazy yang display:none tidak diunduh, jadi tiap tema hanya memuat satu.
   if (DARK[icon] || LIGHT[icon]) return [img(`/icons/${file}.svg`, 'stack-icon--l'), img(`/icons/${file}-dark.svg`, 'stack-icon--d')];
-  return img(`/icons/${file}.svg`);
+  return img(`/icons/${file}.${RASTER.has(icon) ? 'webp' : 'svg'}`);
 }

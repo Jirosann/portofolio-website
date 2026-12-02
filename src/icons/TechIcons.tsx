@@ -213,13 +213,14 @@ export function JUnit({ className, style }: { className?: string, style?: React.
 }
 
 export function Linux({ className }: { className?: string, style?: React.CSSProperties }) {
-  // Ikon besar (712 path) dipindah ke aset statis /icons/linux.svg: tidak ikut HTML, payload RSC, bundel JS, dan DOM.
+  // Ikon besar (712 path) dipindah ke aset statis /icons/linux.webp (lihat RASTER di meta.ts): tidak ikut HTML, payload
+  // RSC, bundel JS, dan DOM.
   // Dirender sebagai markup mentah agar React tidak menambah preload `Link:` untuk gambar di bawah fold
   // (preload itu berebut bandwidth dengan jalur render kritis). `style` diabaikan: warna tidak berpengaruh pada <img>.
   return (
     <span
       style={{ display: 'contents' }}
-      dangerouslySetInnerHTML={{ __html: `<img src="/icons/linux.svg" alt="" class="${className ?? ''}">` }}
+      dangerouslySetInnerHTML={{ __html: `<img src="/icons/linux.webp" alt="" class="${className ?? ''}">` }}
     />
   );
 }

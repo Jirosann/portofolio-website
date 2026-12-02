@@ -22,6 +22,10 @@ export const LIGHT: Record<string, Record<string, string>> = {
 /** Logo yang tinta gelapnya bagian dari merek (badan Tux, jas Jenkins): garis tepi terang tipis di tema gelap. */
 export const HALO = new Set(['Linux', 'Jenkins']);
 
+/** Berkas WebP (render Chrome 128 px dari logo aslinya), bukan SVG: Tux berisi 712 path, parse dan raster-nya
+ *  memakan ~100 ms main thread saat #skills masuk layar. */
+export const RASTER = new Set(['Linux']);
+
 /** Glyph (bukan logo) dirender sebagai mask CSS dengan warna aksen, jadi mengikuti tema. */
 export const GLYPH = new Set(['FileText']);
 
