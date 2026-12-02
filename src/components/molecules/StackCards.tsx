@@ -49,11 +49,12 @@ export function StackCards({ children, className }: StackCardsProps) {
       if (Math.abs(window.scrollY - raisedAt) > 8) setRaised(null);
     };
     const setRaised = (tool: HTMLElement | null) => {
+      // scrollY dibaca sebelum atribut berubah: setelahnya, membacanya memaksa style dan layout dihitung di handler.
+      if (tool) raisedAt = window.scrollY;
       raised?.removeAttribute('data-raised');
       raised = tool;
       if (tool) {
         tool.setAttribute('data-raised', '');
-        raisedAt = window.scrollY;
         window.addEventListener('scroll', onScroll, { passive: true });
       } else {
         window.removeEventListener('scroll', onScroll);

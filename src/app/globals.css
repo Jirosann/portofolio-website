@@ -1503,6 +1503,9 @@ details[open] > .xp-summary .xp-chevron { rotate: 180deg; }
   padding-block: 1px 1.55rem;
   /* Stacking context sendiri: layer z-index -1 area hover (li::after) tetap di dalam kipas. */
   isolation: isolate;
+  /* Ketukan tidak memulai seleksi teks (nama kartu tersembunyi); hemat kerja seleksi di setiap mousedown. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 .tl-fan > li {
   --r: calc(var(--i) * 3deg);
