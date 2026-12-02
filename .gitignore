@@ -50,3 +50,5 @@ next-env.d.ts
 CLAUDE.md
 .claude/
 docs/audit/
+docs/audit-prompts/
+AGENTS.md
