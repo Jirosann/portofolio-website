@@ -37,7 +37,20 @@ const nextConfig: NextConfig = {
     unoptimized: true, // Manual WebP optimization via Sharp
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Vercel memberi file statis Content-Disposition dengan nama berkas di repo, dan browser mengutamakannya di atas
+      // atribut `download`. Inline: tautan yang dibuka langsung tetap tampil di browser.
+      {
+        source: '/cv/Muhammad-Nabil-Al-Qadri-CV.pdf',
+        headers: [
+          {
+            key: 'Content-Disposition',
+            value: `inline; filename="Muhammad Nabil Al Qadri - CV.pdf"; filename*=UTF-8''Muhammad%20Nabil%20Al%20Qadri%20-%20CV.pdf`,
+          },
+        ],
+      },
+    ];
   },
 };
 
