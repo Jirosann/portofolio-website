@@ -41,7 +41,7 @@ export async function Footer({ contacts }: FooterProps) {
                       href={getContactUrl(contact)}
                       target={external ? '_blank' : undefined}
                       rel={external ? 'noopener noreferrer' : undefined}
-                      download={contact.type === 'resume' ? 'MUHAMMAD NABIL AL QADRI - CV.pdf' : undefined}
+                      download={contact.type === 'resume' ? 'Muhammad Nabil Al Qadri - CV.pdf' : undefined}
                       className="footer-link"
                     >
                       {contact.label}

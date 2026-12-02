@@ -50,7 +50,7 @@ export async function ContactSection({ contacts }: ContactSectionProps) {
           {resume && (
             <a
               href={getContactUrl(resume)}
-              download="MUHAMMAD NABIL AL QADRI - CV.pdf"
+              download="Muhammad Nabil Al Qadri - CV.pdf"
               className="ct-link ct-link--cv"
             >
               <ContactIcon type="resume" className="w-4 h-4 shrink-0" />

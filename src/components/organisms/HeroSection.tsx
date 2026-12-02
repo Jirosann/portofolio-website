@@ -73,7 +73,7 @@ export async function HeroSection({ profile }: HeroSectionProps) {
 
               <a
                 href={profile.cv || '#'}
-                download={profile.cv ? "MUHAMMAD NABIL AL QADRI - CV.pdf" : undefined}
+                download={profile.cv ? "Muhammad Nabil Al Qadri - CV.pdf" : undefined}
                 className="press group px-8 py-4 rounded-xl font-bold flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link-text)] border border-[color-mix(in_srgb,var(--color-text)_30%,transparent)] hover:border-[color-mix(in_srgb,var(--color-text)_50%,transparent)]"
                 style={{
                   background: 'transparent',
