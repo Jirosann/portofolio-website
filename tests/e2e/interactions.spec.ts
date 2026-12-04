@@ -1003,7 +1003,7 @@ test.describe('badge Open to Work < 768', () => {
         ...(await card.locator('ul a').all()),
         page.locator('a[href="#contact"]').filter({ hasText: lang === 'id' ? 'Hubungi saya' : 'Contact me' }),
       ];
-      expect(targets.length).toBe(6); // badge, Email, LinkedIn, GitHub, WhatsApp, Contact me
+      expect(targets.length).toBe(5); // badge, Email, LinkedIn, GitHub, Contact me
       for (const target of targets) {
         await target.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         const hit = await target.evaluate((el) => {

@@ -24,18 +24,10 @@
     "url": "https://github.com/Jirosann"
   },
   {
-    "type": "whatsapp",
-    "label": "WhatsApp",
-    "value": "+62 895-1600-1562",
-    "order": 4,
-    "visible": true,
-    "url": "https://wa.me/6289516001562"
-  },
-  {
     "type": "resume",
     "label": "CV",
     "value": "Download PDF",
-    "order": 5,
+    "order": 4,
     "visible": true,
     "url": "/cv/Muhammad-Nabil-Al-Qadri-CV.pdf"
   }
